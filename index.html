@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Walking Forward Together</title>
+  <style>
+    :root {
+      --ink: #15231f;
+      --muted: #54605b;
+      --paper: #f8f5ef;
+      --soft: #ebe6dc;
+      --green: #1f5a49;
+      --green-deep: #14392f;
+      --blue: #2b6470;
+      --gold: #b5792c;
+      --white: #ffffff;
+      --shadow: 0 18px 50px rgba(21, 35, 31, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -48px;
+      z-index: 10;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--ink);
+      font-weight: 700;
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(248, 245, 239, 0.95);
+      border-bottom: 1px solid rgba(21, 35, 31, 0.12);
+      backdrop-filter: blur(12px);
+    }
+
+    nav {
+      width: min(1120px, calc(100% - 32px));
+      min-height: 64px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0;
+      color: var(--green-deep);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.94rem;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      padding: 8px 10px;
+      border-radius: 6px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      background: rgba(31, 90, 73, 0.1);
+      color: var(--green-deep);
+      outline: none;
+    }
+
+    .hero {
+      min-height: 78vh;
+      display: grid;
+      align-items: end;
+      position: relative;
+      background-image:
+        linear-gradient(90deg, rgba(12, 24, 20, 0.78), rgba(12, 24, 20, 0.4) 46%, rgba(12, 24, 20, 0.12)),
+        linear-gradient(0deg, rgba(12, 24, 20, 0.82), rgba(12, 24, 20, 0) 44%),
+        url("assets/hero.png");
+      background-position: center;
+      background-size: cover;
+      color: var(--white);
+    }
+
+    .hero-content {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 88px 0 76px;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: #f0cf97;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 850px;
+      margin: 0;
+      font-size: clamp(2.35rem, 7vw, 5rem);
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 24px 0 0;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 11px 18px;
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--green-deep);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--white);
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    section {
+      padding: 74px 0;
+      scroll-margin-top: 80px;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .intro {
+      background: var(--white);
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading p {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--green-deep);
+      font-size: clamp(1.9rem, 4vw, 3.1rem);
+    }
+
+    .lead-panel {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .statement {
+      margin: 0;
+      color: #31403a;
+      font-size: 1.16rem;
+    }
+
+    .callout {
+      border-left: 5px solid var(--gold);
+      padding: 22px 24px;
+      border-radius: 0 8px 8px 0;
+      background: #fbf1df;
+      color: #3a3329;
+      box-shadow: var(--shadow);
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #6c4217;
+      font-size: 1.02rem;
+    }
+
+    .steps {
+      background: var(--soft);
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-card {
+      min-height: 100%;
+      padding: 22px;
+      border: 1px solid rgba(21, 35, 31, 0.1);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: 0 10px 30px rgba(21, 35, 31, 0.07);
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      margin-bottom: 18px;
+      border-radius: 999px;
+      background: var(--green);
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    h3 {
+      margin: 0 0 12px;
+      color: var(--green-deep);
+      font-size: 1.18rem;
+    }
+
+    .step-card p {
+      margin: 0;
+      color: #41504a;
+      font-size: 0.98rem;
+    }
+
+    .reflection {
+      background: linear-gradient(180deg, var(--paper), #f2eee5);
+    }
+
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .reflection-card {
+      padding: 30px;
+      border-radius: 8px;
+      background: var(--white);
+      border-top: 5px solid var(--blue);
+      box-shadow: var(--shadow);
+    }
+
+    .reflection-card:nth-child(2) {
+      border-top-color: var(--gold);
+    }
+
+    .reflection-card p {
+      margin: 0 0 14px;
+      color: #3a4943;
+    }
+
+    .reflection-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .conclusion {
+      background: var(--green-deep);
+      color: var(--white);
+    }
+
+    .conclusion h2 {
+      color: var(--white);
+    }
+
+    .conclusion p {
+      max-width: 820px;
+      margin: 18px 0 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1.12rem;
+    }
+
+    footer {
+      padding: 28px 0;
+      background: #0f2b24;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.92rem;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 0;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .lead-panel,
+      .reflection-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .step-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .brand {
+        white-space: normal;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: 86vh;
+        background-position: center;
+      }
+
+      .hero-content {
+        padding: 72px 0 50px;
+      }
+
+      section {
+        padding: 54px 0;
+      }
+
+      .step-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .reflection-card,
+      .callout,
+      .step-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header>
+    <nav aria-label="Main navigation">
+      <div class="brand">Walking Forward Together</div>
+      <ul class="nav-links">
+        <li><a href="#truth">Truth</a></li>
+        <li><a href="#steps">Steps</a></li>
+        <li><a href="#positionality">Positionality</a></li>
+        <li><a href="#commitment">Commitment</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-label="Website introduction">
+      <div class="hero-content">
+        <p class="eyebrow">Truth, Listening, Respect, Education, Action</p>
+        <h1>Walking Forward Together: Improving Relationships Between Indigenous and Non-Indigenous People</h1>
+        <p>
+          Improving relationships in Canada requires honesty about the past,
+          respect in the present, and meaningful action for the future.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#steps">Explore the steps</a>
+          <a class="button secondary" href="#positionality">Read my reflection</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro" id="truth">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>Why This Matters</h2>
+          <p>
+            The relationship between Indigenous and non-Indigenous people in Canada
+            has been deeply affected by colonization, broken treaties, residential
+            schools, racism, and the loss of land, language, and culture.
+          </p>
+        </div>
+        <div class="lead-panel">
+          <p class="statement">
+            Improving this relationship requires honesty, respect, education, and
+            action. This website explains important steps that can help build
+            stronger relationships based on truth and reconciliation. Before
+            reconciliation can happen, people must understand the truth about
+            Canada&apos;s history. This includes learning about residential schools,
+            treaties, the Indian Act, land dispossession, and the ongoing impacts
+            of colonialism.
+          </p>
+          <aside class="callout" aria-label="Key idea">
+            <strong>Learning the truth is the starting point.</strong>
+            Learning the truth helps non-Indigenous people understand why
+            reconciliation is necessary and why respectful relationships must be
+            built through ongoing responsibility.
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps" id="steps">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>Five Steps Toward Better Relationships</h2>
+          <p>
+            These steps are practical ways people can move from awareness to
+            responsibility.
+          </p>
+        </div>
+        <div class="step-grid">
+          <article class="step-card">
+            <span class="step-number">1</span>
+            <h3>Learn the Truth</h3>
+            <p>
+              Learn about residential schools, treaties, the Indian Act, land
+              dispossession, and the ongoing impacts of colonialism.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">2</span>
+            <h3>Listen to Indigenous Voices</h3>
+            <p>
+              Respect First Nations, Métis, and Inuit voices in classrooms,
+              books, media, politics, and community decisions. Listening means
+              not speaking over Indigenous people, but learning from their
+              knowledge, experiences, and perspectives.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">3</span>
+            <h3>Challenge Stereotypes and Racism</h3>
+            <p>
+              Challenge racist comments, misinformation, and unfair assumptions
+              when they appear. Respectful relationships cannot grow if
+              stereotypes and discrimination are ignored.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">4</span>
+            <h3>Respect Treaties and Land</h3>
+            <p>
+              Treaties are agreements that still matter today. Respecting treaties
+              means understanding shared responsibilities and recognizing that
+              Indigenous peoples have deep relationships with the land. In
+              Oakville, we live and learn on the traditional territory of the
+              Mississaugas of the Credit First Nation.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">5</span>
+            <h3>Take Meaningful Action</h3>
+            <p>
+              Read Indigenous authors, support Indigenous-led organizations, learn
+              land acknowledgements properly, attend community events, and stand
+              up for Indigenous rights.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reflection" id="positionality">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>My Reflection</h2>
+          <p>
+            Positionality matters because identity shapes how people understand
+            history, responsibility, and relationships.
+          </p>
+        </div>
+        <div class="reflection-grid">
+          <article class="reflection-card">
+            <h3>My Positionality</h3>
+            <p>
+              I am a cisgender male, born in Canada. My parents were born in
+              Pakistan and immigrated to Canada, and I am Muslim. My identity
+              shapes how I see the world because I understand that culture, faith,
+              and family history influence people&apos;s experiences.
+            </p>
+            <p>
+              At the same time, I recognize that my family&apos;s immigrant experience
+              is different from Indigenous peoples&apos; experiences. My family came
+              to Canada, but Indigenous peoples have always had a deep connection
+              to this land. This reminds me that I have a responsibility to learn,
+              unlearn, and relearn.
+            </p>
+          </article>
+          <article class="reflection-card" id="commitment">
+            <h3>My Commitment</h3>
+            <p>
+              I commit to continuing to learn about Indigenous histories,
+              cultures, and perspectives. I will listen to Indigenous voices,
+              challenge stereotypes, and reflect on my own assumptions.
+            </p>
+            <p>
+              I understand that reconciliation is not one assignment or one land
+              acknowledgement. It is an ongoing responsibility.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="conclusion" id="conclusion">
+      <div class="wrap">
+        <h2>Conclusion</h2>
+        <p>
+          Improving relationships between Indigenous and non-Indigenous people
+          requires truth, listening, respect, education, and action. If we are
+          willing to learn from the past, respect Indigenous voices in the present,
+          and commit to change in the future, we can move toward stronger and more
+          respectful relationships.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Traditional territory noted: Mississaugas of the Credit First Nation, Oakville.</span>
+      <span>Walking Forward Together</span>
+    </div>
+  </footer>
+</body>
+</html>
